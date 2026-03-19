@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+  <title>Heart Health</title>
+  <style>
+    body { font-family: Arial; max-width:700px; margin:auto; }
+    input, select { width:100%; padding:8px; margin-top:5px; }
+    button { margin-top:10px; padding:10px; width:100%; }
+    .high { background:#ffe6e6; padding:10px; }
+    .medium { background:#fff4e6; padding:10px; }
+    .low { background:#e6ffe6; padding:10px; }
+  </style>
+</head>
+<body>
+
+<h2>Heart Health Assessment</h2>
+
+<form method="post" action="/assess">
+<input name="name" placeholder="Name" required>
+<input name="email" placeholder="Email" required>
+<input name="age" type="number" placeholder="Age" required>
+
+<select name="gender">
+<option>Male</option>
+<option>Female</option>
+</select>
+
+<input name="systolic_bp" type="number" placeholder="Systolic BP" required>
+<input name="diastolic_bp" type="number" placeholder="Diastolic BP" required>
+<input name="cholesterol" type="number" placeholder="Cholesterol" required>
+<input name="bmi" type="number" step="0.1" placeholder="BMI" required>
+
+<label><input type="checkbox" name="smoking"> Smoking</label>
+<label><input type="checkbox" name="diabetes"> Diabetes</label>
+
+<button type="submit">Check</button>
+</form>
+
+{% if result %}
+<div class="{{ result.risk }}">
+<h3>{{ result.risk|upper }}</h3>
+<p>{{ result.feedback }}</p>
+</div>
+{% endif %}
+
+<a href="/history">View History</a>
+
+</body>
+</html>

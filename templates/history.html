@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <title>History</title>
+</head>
+<body>
+
+<h2>History</h2>
+
+<table border="1">
+<tr>
+<th>Name</th><th>Age</th><th>BP</th><th>Chol</th><th>BMI</th><th>Risk</th>
+</tr>
+
+{% for r in rows %}
+<tr>
+<td>{{ r[0] }}</td>
+<td>{{ r[1] }}</td>
+<td>{{ r[4] }}/{{ r[5] }}</td>
+<td>{{ r[6] }}</td>
+<td>{{ r[7] }}</td>
+<td>{{ r[10] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<a href="/">Back</a>
+
+</body>
+</html>
